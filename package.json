@@ -1,0 +1,12 @@
+{
+  "name": "lifework-clock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "24-hour life/work visualization as an SVG pie chart.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

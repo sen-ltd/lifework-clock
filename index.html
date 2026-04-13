@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifework Clock | ライフワーククロック</title>
+  <meta name="description" content="24-hour life/work visualization as a pie chart. Visualize your day with category blocks, weekday/weekend modes, and PNG export." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======= Header ======= -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="app-title" data-i18n="appTitle">Lifework Clock</h1>
+      <p class="app-subtitle" data-i18n="appSubtitle">Visualize your 24-hour day</p>
+    </div>
+    <div class="header-right">
+      <button id="btn-lang-ja" class="btn-text" aria-label="日本語">日本語</button>
+      <button id="btn-lang-en" class="btn-text" aria-label="English">English</button>
+      <button id="btn-theme" class="btn-icon-lg" aria-label="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <!-- ======= Mode & Preset bar ======= -->
+  <div class="toolbar">
+    <div class="mode-tabs" role="tablist">
+      <button id="btn-weekday" class="tab" role="tab" aria-selected="true" data-i18n="modeWeekday">Weekday</button>
+      <button id="btn-weekend" class="tab" role="tab" aria-selected="false" data-i18n="modeWeekend">Weekend</button>
+    </div>
+
+    <div class="preset-wrap">
+      <label for="preset-select" data-i18n="preset" class="preset-label">Preset</label>
+      <select id="preset-select" class="preset-select">
+        <option value="custom" data-i18n="presetCustom">Custom</option>
+        <option value="office"  data-i18n="presetOffice">9-to-5 Office Worker</option>
+        <option value="remote"  data-i18n="presetRemote">Remote Dev</option>
+        <option value="student" data-i18n="presetStudent">Student</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ======= Main layout ======= -->
+  <main class="app-main">
+    <!-- Left: SVG clock -->
+    <section class="clock-section" aria-label="Clock visualization">
+      <svg id="clock-svg"
+           viewBox="0 0 420 420"
+           width="420" height="420"
+           role="img"
+           aria-label="24-hour clock pie chart">
+      </svg>
+
+      <!-- Validation banner -->
+      <div id="validation" class="validation" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Right: Block list + add button -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="section-title" data-i18n="addBlock">Add Block</h2>
+        <button id="btn-add" class="btn-primary">
+          <span>+</span>
+          <span data-i18n="addBlock">Add Block</span>
+        </button>
+      </div>
+
+      <ul id="block-list" class="block-list" aria-label="Time blocks"></ul>
+
+      <!-- Stats -->
+      <h2 class="section-title stats-title" data-i18n="stats">Stats</h2>
+      <div id="stats-list" class="stats-list"></div>
+
+      <!-- Export buttons -->
+      <div class="export-row">
+        <button id="btn-export-png"  class="btn-secondary" data-i18n="exportPng">Save PNG</button>
+        <button id="btn-export-json" class="btn-secondary" data-i18n="exportJson">Export JSON</button>
+        <button id="btn-import-json" class="btn-secondary" data-i18n="importJson">Import JSON</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======= Add/Edit Modal ======= -->
+  <div id="modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title" data-i18n="addBlock">Add Block</h3>
+
+      <form id="block-form" class="block-form" onsubmit="return false">
+        <div class="form-row">
+          <label for="f-start" data-i18n="startHour">Start Hour</label>
+          <input id="f-start" type="number" min="0" max="23" step="0.5" value="0" required />
+        </div>
+        <div class="form-row">
+          <label for="f-end" data-i18n="endHour">End Hour</label>
+          <input id="f-end" type="number" min="0" max="24" step="0.5" value="1" required />
+        </div>
+        <div class="form-row">
+          <label for="f-category" data-i18n="category">Category</label>
+          <select id="f-category"></select>
+        </div>
+        <div class="form-row">
+          <label for="f-label" data-i18n="label">Label</label>
+          <input id="f-label" type="text" maxlength="40" data-i18n-placeholder="labelPlaceholder" placeholder="Note (optional)" />
+        </div>
+      </form>
+
+      <div class="modal-actions">
+        <button id="btn-form-save"   class="btn-primary"   data-i18n="save">Save</button>
+        <button id="btn-form-cancel" class="btn-secondary" data-i18n="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
