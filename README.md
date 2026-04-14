@@ -68,3 +68,10 @@ If `end < start`, the block crosses midnight (e.g. `start=23, end=7` = 8 hours o
 ## License
 
 MIT — Copyright (c) 2026 SEN LLC (SEN 合同会社)
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/lifework-clock/
+- 📝 dev.to: https://dev.to/sendotltd/visualizing-24-hours-as-an-svg-donut-clock-midnight-crossing-blocks-and-all-2l1a
+<!-- /sen-publish:links -->
